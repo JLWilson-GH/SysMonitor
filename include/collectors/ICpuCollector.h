@@ -1,20 +1,15 @@
 #pragma once
 
-#include "CpuInfo.h";
-#include "CpuLiveMetrics.h"
+#include "CpuInfo.h"
+#include "RawCpuMetrics.h"
+#include <optional>
 
 class ICpuCollector {
 public:
-    CpuInfo collectCpuInfo(){
-        
-    }
+    virtual CpuInfo CollectCpuInfo() = 0;
 
-    CpuLiveMetrics collectCpuLiveMetrics(){
-
-    }
+    virtual std::optional<RawCpuMetrics> CollectRawCpuMetrics() = 0;
 
     virtual ~ICpuCollector() = default;
-
-
 
 };
